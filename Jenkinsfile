@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        PATH = "/opt/homebrew/bin:/usr/local/bin:${env.PATH}"
+        PATH = "/usr/local/bin:/opt/homebrew/bin:${env.PATH}"
     }
 
     stages {
@@ -15,22 +15,22 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                sh '/opt/homebrew/bin/docker build -t sakshi-node-app .'
+                sh 'docker build -t sakshi-node-app .'
             }
         }
 
         stage('Stop Old Container') {
             steps {
                 sh '''
-                /opt/homebrew/bin/docker stop sakshi-node-container || true
-                /opt/homebrew/bin/docker rm sakshi-node-container || true
+                docker stop sakshi-node-container || true
+                docker rm sakshi-node-container || true
                 '''
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                sh '/opt/homebrew/bin/docker run -d --name sakshi-node-container -p 3000:3000 sakshi-node-app'
+                sh 'docker run -d --name sakshi-node-container -p 3000:3000 sakshi-node-app'
             }
         }
     }
